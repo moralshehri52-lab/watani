@@ -79,7 +79,7 @@ main{padding:34px 0 60px}
 .sb{padding:16px 18px 20px}.sb.sl{animation:sl .3s ease-out}.sb.sr{animation:sr .3s ease-out}
 @keyframes sl{from{opacity:0;transform:translateX(-40px)}}@keyframes sr{from{opacity:0;transform:translateX(40px)}}
 .frow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:10px}
-.fi{width:46px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex:none}.fi.pdf{background:#D9534F}.fi.docx{background:#2B6CB0}
+.fi{width:46px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex:none}.fi.pdf{background:#D9534F}.fi.docx{background:#2B6CB0}.fi.pptx{background:#C55A11}
 .fm{flex:1;min-width:150px;display:flex;flex-direction:column}.fm span{font-size:14px;color:var(--mute)}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:1px solid var(--blue);background:#fff;color:var(--deep);border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;font-size:16px}
@@ -145,7 +145,7 @@ const ITEMS=[
  {t:'ملخص كتاب الإدارة التعليمية والمدرسية',pdf:['1.pdf',3325205],docx:['1.docx',562078]},
  {t:'ترجمة مقال أجنبي ونقده',pdf:['2.pdf',696642],docx:['2.docx',510933],n:'ترجمة مقالة أجنبية ونقدها'},
  {t:'توظيف الذكاء الاصطناعي في الإدارة التعليمية',pdf:['3.pdf',1568337],docx:['3.docx',539406]},
- {t:'يوم المعلم',pdf:['4.pdf',185565],docx:['4.docx',128787],n:'تقرير تفعيل يوم المعلم'},
+ {t:'يوم المعلم',pdf:['4.pdf',185565],docx:['4.docx',128787],n:'تقرير تفعيل يوم المعلم',pptx:['4p.pptx',6302864,'4p.pdf','تقرير لجنة التوزيعات والمنشورات - يوم المعلم']},
  {t:'العلاقات الإنسانية في الإدارة التعليمية',pdf:['5.pdf',554641],docx:['5.docx',510202]}
 ];
 const $=id=>document.getElementById(id);
@@ -153,7 +153,7 @@ const kb=b=>b>1048576?(b/1048576).toFixed(1)+' م.ب':Math.round(b/1024)+' ك.ب
 const OK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>';
 let open=-1;
 $('board').innerHTML=ITEMS.map((it,i)=>{const has=it.pdf||it.docx;
- return `<button class="tile" data-i="${i}"><div class="tt"><span class="no">${i+1}</span><h3>${it.t}</h3></div><div class="tb"><span class="st ${has?'ok':''}">${has?OK+'متاح للعرض والتحميل'+(it.pdf&&it.docx?' (PDF و Word)':''):'قريبًا'}</span></div></button>`}).join('');
+ return `<button class="tile" data-i="${i}"><div class="tt"><span class="no">${i+1}</span><h3>${it.t}</h3></div><div class="tb"><span class="st ${has?'ok':''}">${has?OK+'متاح للعرض والتحميل'+(it.pdf&&it.docx?' (PDF و Word'+(it.pptx?' وعرض تقديمي':'')+')':''):'قريبًا'}</span></div></button>`}).join('');
 // reveal
 const tiles=[...document.querySelectorAll('.tile')];
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -165,11 +165,11 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
   const t0=performance.now();const st=ts=>{const k=Math.min(1,(ts-t0)/1000);$('pN').textContent=Math.round(p*k)+'%';if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
  if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();go()}});o.observe($('items'))}else go()})();
 // sheet
-function row(t,f,name){return `<div class="frow"><div class="fi ${t}">${t==='pdf'?'PDF':'Word'}</div><div class="fm"><b>${name}.${t}</b><span>${kb(f[1])}</span></div><div class="acts">${t==='pdf'?`<a class="btn" href="files/${f[0]}" target="_blank" rel="noopener">فتح</a>`:''}<a class="btn" href="files/${f[0]}" download="${name}.${t}">تحميل</a></div></div>`}
+function row(t,f,name){if(t==='pptx')name=f[3];return `<div class="frow"><div class="fi ${t}">${t==='pdf'?'PDF':t==='pptx'?'عرض':'Word'}</div><div class="fm"><b>${name}.${t}</b><span>${kb(f[1])}</span></div><div class="acts">${t==='pdf'?`<a class="btn" href="files/${f[0]}" target="_blank" rel="noopener">فتح</a>`:t==='pptx'?`<a class="btn" href="files/${f[2]}" target="_blank" rel="noopener">عرض الشرائح</a>`:''}<a class="btn" href="files/${f[0]}" download="${name}.${t}">تحميل</a></div></div>`}
 function render(){const it=ITEMS[open],name=it.n||it.t;
  $('shN').textContent=open+1;$('shT').textContent=it.t;$('cnt').textContent=(open+1)+' / '+ITEMS.length;$('prevB').disabled=open===0;$('nextB').disabled=open===ITEMS.length-1;
  let h='';if(!it.pdf&&!it.docx)h='<div class="empty">لم يُرفع ملف هذا البند بعد.</div>';
- else{h=(it.pdf?row('pdf',it.pdf,name):'')+(it.docx?row('docx',it.docx,name):'');if(it.pdf)h+=`<div class="view"><iframe src="files/${it.pdf[0]}#view=FitH" title="${name}" loading="lazy"></iframe></div>`}
+ else{h=(it.pdf?row('pdf',it.pdf,name):'')+(it.docx?row('docx',it.docx,name):'')+(it.pptx?row('pptx',it.pptx,name):'');if(it.pdf)h+=`<div class="view"><iframe src="files/${it.pdf[0]}#view=FitH" title="${name}" loading="lazy"></iframe></div>`}
  $('shB').innerHTML=h}
 function openItem(i){open=i;render();$('ov').classList.add('on');$('ov').setAttribute('aria-hidden','false');$('toTop').classList.remove('on');document.body.style.overflow='hidden';$('close').focus()}
 function closeItem(){open=-1;$('ov').classList.remove('on');$('ov').setAttribute('aria-hidden','true');$('shB').innerHTML='';document.body.style.overflow=''}
