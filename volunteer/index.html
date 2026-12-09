@@ -190,6 +190,15 @@ footer b{color:var(--ink)}
   .hero,.stats,.sheet-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   section{page-break-before:always}
 }
+
+.glass{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:460px;margin:22px auto 0}
+.glass div{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;min-height:74px;padding:10px 6px !important;white-space:normal !important;font-size:12px !important;line-height:1.4;text-align:center}
+.glass b{white-space:normal !important;font-size:clamp(13px,3.6vw,15px) !important;line-height:1.45;overflow-wrap:anywhere}
+
+.glass{grid-template-columns:repeat(2,minmax(0,1fr)) !important;max-width:380px !important}
+.glass div:first-child{grid-column:1/-1;flex-direction:row;gap:10px;min-height:52px}
+.glass div{min-height:64px}
+.glass b{white-space:nowrap !important}
 </style>
 <style>
 .vlist{display:grid;gap:14px}
