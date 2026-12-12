@@ -75,6 +75,20 @@ section{padding:22px 0}
 .cv .card h3{font-size:18px;color:var(--ink);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:12px}
 .cv .card h3 i svg{width:22px;height:22px}
 .cv .card h3 i{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--g2);display:grid;place-items:center;font-style:normal;font-size:17px}
+.pg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.pg-stats div{background:#f3f8f5;border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
+.pg-stats b{display:block;font-size:30px;font-weight:800;color:#3f7a5c;line-height:1.3}
+.pg-stats span{font-size:13px;color:var(--muted)}
+.pg-list{list-style:none}
+.pg-list li{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px dashed var(--line)}
+.pg-list li:last-child{border-bottom:none}
+.pg-n{flex:none;width:28px;height:28px;border-radius:50%;background:#e3f0e7;color:#3f7a5c;display:grid;place-items:center;font-weight:800;font-size:13px}
+.pg-t{flex:1;min-width:0}
+.pg-t b{display:block;font-weight:700;font-size:15px;line-height:1.6}
+.pg-t small{color:var(--muted);font-size:12.5px;line-height:1.6;display:block}
+.pg-h{flex:none;background:#3f7a5c;color:#fff;font-weight:700;font-size:13px;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.pg-h.pt{background:#e4ebf5;color:#3e5f8f}
+@media (max-width:760px){.pg-stats b{font-size:24px}.pg-stats{gap:8px}}
 .tl{list-style:none;position:relative;padding-right:18px}
 .tl:before{content:"";position:absolute;right:4px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .tl li{position:relative;padding:6px 0 10px}
@@ -226,6 +240,7 @@ footer b{color:var(--ink)}
   <div class="wrap">
     <a href="#data">البيانات الشخصية</a>
     <a href="#cv">السيرة الذاتية</a>
+    <a href="#growth">النمو المهني</a>
     <a href="#elements">عناصر الأداء والشواهد</a>
   </div>
 </nav>
@@ -275,6 +290,15 @@ footer b{color:var(--ink)}
       <div class="card">
         <h3><i style="background:#fbe8ef;color:#b04a78"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></i>ملف الشواهد والدورات والساعات التطوعية</h3>
         <div class="qrgrid" id="exs"></div>
+      </div>
+      <div class="card full" id="growth">
+        <h3><i style="background:#e3f0e7;color:#3f7a5c">📈</i>النمو المهني</h3>
+        <div class="pg-stats">
+          <div><b>٤٥٤</b><span>ساعة تدريبية</span></div>
+          <div><b>٢٢</b><span>دورة وبرنامجًا</span></div>
+          <div><b>٢٠</b><span>نقطة معتمدة من المعهد الوطني</span></div>
+        </div>
+        <ul class="pg-list"><li><span class="pg-n">١</span><div class="pg-t"><b>التفكير الإبداعي لمعلمي رياض الأطفال</b><small>معتمدة من وزارة التعليم · ١٤٤٥/٠٧/٢٣هـ</small></div><span class="pg-h">٥٠ ساعة</span></li><li><span class="pg-n">٢</span><div class="pg-t"><b>تطوير المهارات الرقمية لمعلمي رياض الأطفال</b><small>معتمدة من وزارة التعليم · ١٤٤٥/٠٩/٢٨هـ</small></div><span class="pg-h">٥٠ ساعة</span></li><li><span class="pg-n">٣</span><div class="pg-t"><b>التقييم الذاتي أداة لتحقيق التميز الوظيفي</b><small>معتمدة من وزارة التعليم · ١٤٤٦/٠٢/٢٨هـ</small></div><span class="pg-h">٥٠ ساعة</span></li><li><span class="pg-n">٤</span><div class="pg-t"><b>توظيف استراتيجيات التدريس في البيئة التعليمية الجاذبة</b><small>معتمدة من وزارة التعليم · ١٤٤٦/٠٥/٠١هـ</small></div><span class="pg-h">٥٠ ساعة</span></li><li><span class="pg-n">٥</span><div class="pg-t"><b>مهارات التعلم الذاتي لطلاب هذا الجيل</b><small>معتمدة من وزارة التعليم · ١٤٤٦/٠٨/٠٣هـ</small></div><span class="pg-h">٥٠ ساعة</span></li><li><span class="pg-n">٦</span><div class="pg-t"><b>صناعة المبادرات لمعلمي رياض الأطفال</b><small>مركز علو الهمة — معتمدة من وزارة التعليم · ١٤٤٦/١٠/٠٨هـ</small></div><span class="pg-h">٥٠ ساعة</span></li><li><span class="pg-n">٧</span><div class="pg-t"><b>الحواس — مادة الأحياء</b><small>معتمدة من وزارة التعليم · ١٤٤٧/٠٣/١٥هـ</small></div><span class="pg-h">٥٠ ساعة</span></li><li><span class="pg-n">٨</span><div class="pg-t"><b>الإدارة الصفية الناجحة</b><small>معتمدة من وزارة التعليم · ١٤٤٧/٠٥/١١هـ</small></div><span class="pg-h">٥٠ ساعة</span></li><li><span class="pg-n">٩</span><div class="pg-t"><b>التخطيط الإستراتيجي</b><small>برنامج إلكتروني غير متزامن · ٢٠/١٢/٢٠٢٥م</small></div><span class="pg-h">٢ ساعة</span></li><li><span class="pg-n">١٠</span><div class="pg-t"><b>إدارة التغيير</b><small>برنامج إلكتروني غير متزامن · ٢٠/١٢/٢٠٢٥م</small></div><span class="pg-h">٢ ساعة</span></li><li><span class="pg-n">١١</span><div class="pg-t"><b>الذكاء الاصطناعي وقيادة التغيير</b><small>برنامج إلكتروني غير متزامن · ٢٠/١٢/٢٠٢٥م</small></div><span class="pg-h">٢ ساعة</span></li><li><span class="pg-n">١٢</span><div class="pg-t"><b>تقويم البرامج التدريبية</b><small>برنامج إلكتروني غير متزامن · ٢٠/١٢/٢٠٢٥م</small></div><span class="pg-h">٢ ساعة</span></li><li><span class="pg-n">١٣</span><div class="pg-t"><b>إدارة الأداء الوظيفي للمعلمين</b><small>برنامج إلكتروني غير متزامن · ٢٥/٠٩/٢٠٢٦م</small></div><span class="pg-h">٢ ساعة</span></li><li><span class="pg-n">١٤</span><div class="pg-t"><b>ورشة عمل الثمان الأولى للإسعافات الأولية</b><small>هيئة الهلال الأحمر السعودي · ١٣/١٠/٢٠٢٦م</small></div><span class="pg-h">٢ ساعة</span></li><li><span class="pg-n">١٥</span><div class="pg-t"><b>الحصة التوعوية الأولى: ماذا تقدم لطلابك، وكيف؟</b><small>المعهد الوطني للتطوير المهني التعليمي — لقاء تربوي · ٢٠٢٦/١٢/٠٨م</small></div><span class="pg-h pt">١ نقطة</span></li><li><span class="pg-n">١٦</span><div class="pg-t"><b>دليل التوعية والسلامة للبيئة المدرسية</b><small>المعهد الوطني للتطوير المهني التعليمي — لقاء تربوي · ٢٠٢٦/١٢/٠٨م</small></div><span class="pg-h pt">١ نقطة</span></li><li><span class="pg-n">١٧</span><div class="pg-t"><b>تعزيز القيم الإسلامية والوسطية</b><small>المعهد الوطني للتطوير المهني التعليمي · ٢٠٢٦/١٢/٠٩م</small></div><span class="pg-h pt">٦ نقاط</span></li><li><span class="pg-n">١٨</span><div class="pg-t"><b>الأخلاقيات والمسؤوليات المهنية</b><small>المعهد الوطني للتطوير المهني التعليمي · ٢٠٢٦/١٢/١٠م</small></div><span class="pg-h pt">٦ نقاط</span></li><li><span class="pg-n">١٩</span><div class="pg-t"><b>تعزيز الهوية الوطنية والتنوع الثقافي</b><small>المعهد الوطني للتطوير المهني التعليمي · ٢٠٢٦/١٢/١١م</small></div><span class="pg-h pt">٦ نقاط</span></li><li><span class="pg-n">٢٠</span><div class="pg-t"><b>مهارات الإلقاء والتحدث بثقة</b><small>مركز ازاد للتدريب — معتمدة من المؤسسة العامة للتدريب التقني والمهني · ١٤٤٨/٠٦/٢١هـ</small></div><span class="pg-h">١٢ ساعة</span></li><li><span class="pg-n">٢١</span><div class="pg-t"><b>فن إدارة الصف</b><small>مركز ازاد للتدريب — معتمدة من المؤسسة العامة للتدريب التقني والمهني · ١٤٤٨/٠٦/٢٥هـ</small></div><span class="pg-h">٢٠ ساعة</span></li><li><span class="pg-n">٢٢</span><div class="pg-t"><b>مهارات القراءة السريعة</b><small>مركز ازاد للتدريب — معتمدة من المؤسسة العامة للتدريب التقني والمهني · ١٤٤٨/٠٦/٢٩هـ</small></div><span class="pg-h">١٠ ساعات</span></li></ul>
       </div>
       <div class="card">
         <h3><i style="background:#e0f0ef;color:#2c7b7e"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4l-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/></svg></i>المهارات</h3>
